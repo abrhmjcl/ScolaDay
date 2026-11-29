@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">ScolaDay</string>
+    <string name="nav_daily">Daily</string>
+    <string name="nav_academic">Academic</string>
+    <string name="nav_profile">Profile</string>
+    <string name="dialog_delete_title">Hapus Catatan</string>
+    <string name="dialog_delete_message">Apakah Anda yakin ingin menghapus item ini secara permanen?</string>
 </resources>

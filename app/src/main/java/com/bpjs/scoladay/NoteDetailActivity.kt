@@ -33,6 +33,7 @@ class NoteDetailActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.toolbarDetail)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.toolbarDetail.navigationIcon?.setTint(getColor(R.color.white))
 
         val received = intent.extras?.let {
             BundleCompat.getParcelable(it, EXTRA_NOTE, Note::class.java)
