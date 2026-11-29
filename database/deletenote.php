@@ -1,34 +1,37 @@
 <?php
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=utf-8");
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-$c = new mysqli("localhost", "root", "", "scoladaydb");
-if ($c->connect_errno) {
+try {
+    $c = new mysqli("localhost", "root", "", "scoladaydb");
+    $c->set_charset("UTF8");
+} catch (Exception $e) {
     $info = array(
         "result" => "ERROR",
-        "message" => $c->connect_error
+        "message" => $e->getMessage()
     );
     echo json_encode($info);
     die();
 }
-$c->set_charset("UTF8");
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
+if (isset($_POST['id'])) {
     $id = (int) $_POST['id'];
     $sql = "DELETE FROM notes WHERE id = ?";
     $stmt = $c->prepare($sql);
     $stmt->bind_param("i", $id);
+    $stmt->execute();
 
-    if ($stmt->execute()) {
-        echo json_encode(array("result" => "SUCCESS", "message" => "Note deleted successfully"));
-    } else {
-        echo json_encode(array("result" => "ERROR", "message" => $stmt->error));
-    }
-
-    $stmt->close();
+    $info = array(
+        "result" => "SUCCESS",
+        "message" => "Note deleted successfully"
+    );
+    echo json_encode($info);
 } else {
-    echo json_encode(array("result" => "ERROR", "message" => "id and POST method are required"));
+    $info = array(
+        "result" => "ERROR",
+        "message" => "id is required"
+    );
+    echo json_encode($info);
 }
-
-$c->close();
 ?>
