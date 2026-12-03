@@ -23,8 +23,7 @@ Jadwal kegiatan sehari-hari dan tugas kuliah mahasiswa sering kali tercecer kare
 | **Nama Aplikasi** | ScolaDay |
 | **Package Name** | `com.bpjs.scoladay` |
 | **Kelompok** | `BPJS` |
-| **Mata Kuliah** | Native Mobile Programming (`1604C052` — Gasal 2026/2027) |
-| **Institusi** | Teknik Informatika, Universitas Surabaya (UBAYA) |
+| **Mata Kuliah** | Native Mobile Programming |
 
 ### Anggota Kelompok & Pembagian Tugas
 
